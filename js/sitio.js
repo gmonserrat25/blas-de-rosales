@@ -8,10 +8,47 @@ const marcarNav = () => nav.classList.toggle('is-pegada', window.scrollY > 8);
 marcarNav();
 window.addEventListener('scroll', marcarNav, { passive: true });
 
+// En el celular, el "Reservar mesa" del menú se esconde mientras se ve el del hero
+const hero = document.getElementById('inicio');
+new IntersectionObserver(([e]) => nav.classList.toggle('con-hero', e.isIntersecting), {
+  rootMargin: `-${nav.offsetHeight}px 0px -45% 0px`,
+}).observe(hero.querySelector('.hero__acciones'));
+
+// En el celular, las listas largas de la carta muestran 6 y un botón para ver el resto
+if (matchMedia('(max-width: 780px)').matches) {
+  document.querySelectorAll('.carta .platos:not(.platos--lista)').forEach((ul) => {
+    const platos = [...ul.children];
+    if (platos.length <= 8) return;
+    platos.slice(6).forEach((p) => p.classList.add('is-recortado'));
+    const mas = document.createElement('button');
+    mas.type = 'button';
+    mas.className = 'platos__mas';
+    mas.textContent = `Ver los ${platos.length} platos`;
+    mas.addEventListener('click', () => {
+      platos.forEach((p) => p.classList.remove('is-recortado'));
+      mas.remove();
+    });
+    ul.after(mas);
+  });
+}
+
 // Carta en pestañas
 const lista = document.querySelector('[data-pestanas]');
 const pestanas = [...lista.querySelectorAll('[role="tab"]')];
 const carta = document.getElementById('carta');
+const rombo = lista.querySelector('[data-rombo]');
+
+// El rombo de la marca se para debajo del centro del texto de la pestaña activa
+function ubicarRombo(pestana) {
+  const estilo = getComputedStyle(pestana);
+  const izq = pestana.offsetLeft + parseFloat(estilo.paddingLeft);
+  const ancho = pestana.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+  rombo.style.setProperty('--x', `${izq + ancho / 2 - rombo.getBoundingClientRect().width / 2}px`);
+}
+const activa = () => pestanas.find((p) => p.getAttribute('aria-selected') === 'true');
+ubicarRombo(activa());
+window.addEventListener('resize', () => ubicarRombo(activa()));
+document.fonts?.ready.then(() => ubicarRombo(activa()));
 
 function elegir(pestana, { enfocar = false, subir = false } = {}) {
   pestanas.forEach((p) => {
@@ -22,6 +59,7 @@ function elegir(pestana, { enfocar = false, subir = false } = {}) {
   });
   if (enfocar) pestana.focus();
   pestana.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  ubicarRombo(pestana);
   // Si se cambia de pestaña con la lista ya pegada arriba, volver al principio de la carta
   if (subir && lista.getBoundingClientRect().top <= nav.offsetHeight + 1) {
     const cuerpo = lista.nextElementSibling;
@@ -69,6 +107,12 @@ function revisarDomingo() {
 }
 dia.addEventListener('change', revisarDomingo);
 revisarDomingo();
+
+// Con +8 aparece la aclaración de grupos
+const ayudaGrupo = reserva.querySelector('[data-grupo]');
+[...reserva.elements.personas].forEach((x) => x.addEventListener('change', () => {
+  ayudaGrupo.hidden = reserva.elements.personas.value !== 'más de 8';
+}));
 
 // Sugeridor: con las ganas, cuántos son y si alguien no come carne, arma una idea de qué pedir.
 // Los platos salen de datos/sugerencias.json (los embebe scripts/pagina.py).
@@ -180,14 +224,53 @@ function burbuja(quien, texto) {
   return p;
 }
 
-async function consultar() {
-  const texto = pregunta.value.trim();
+const atajos = mozo.querySelector('[data-atajos]');
+const velo = document.querySelector('[data-mozo-velo]');
+let ultimaPregunta = null;
+
+// Deja la pregunta del cliente arriba, para leer la respuesta desde el principio
+function mostrarDesde(el) {
+  charla.scrollTop = Math.max(0, el.offsetTop - charla.offsetTop - 12);
+}
+
+// Los renglones "Principal: …" se muestran con el rótulo chico arriba y el plato abajo;
+// el resto del texto queda como párrafo. Todo con textContent: nada de HTML desde la respuesta.
+function escribirRespuesta(el, texto) {
+  const renglones = texto.split('\n').map((r) => r.trim()).filter(Boolean);
+  const conRotulo = renglones.map((r) => r.match(/^([^:]{2,28}):\s+(.+)$/));
+  // Los avisos (celiaquía, alergias, "confirmalo con el salón") van en tono menor
+  const esAviso = (r) => /celiac|cel[ií]ac|alerg|TACC|confirm/i.test(r);
+  el.classList.add('is-lista');
+  el.replaceChildren(...renglones.map((r, i) => {
+    const m = conRotulo[i];
+    if (!m) {
+      const suelto = document.createElement('span');
+      suelto.className = esAviso(r) ? 'mozo__aviso' : 'mozo__suelto';
+      suelto.textContent = r;
+      return suelto;
+    }
+    const item = document.createElement('span');
+    item.className = 'mozo__item';
+    const rotulo = document.createElement('span');
+    rotulo.className = 'mozo__rotulo';
+    rotulo.textContent = m[1];
+    const plato = document.createElement('span');
+    plato.className = 'mozo__plato';
+    plato.textContent = m[2];
+    item.append(rotulo, plato);
+    return item;
+  }));
+}
+
+async function consultar(desdeAtajo) {
+  const texto = (desdeAtajo ?? pregunta.value).trim();
   if (!texto || pensando) return;
   pensando = true;
   preguntar.disabled = true;
   pregunta.value = '';
+  atajos.hidden = true;
   historial.push({ role: 'user', content: texto });
-  burbuja('cliente', texto);
+  ultimaPregunta = burbuja('cliente', texto);
   const espera = burbuja('mozo', 'Pensando…');
   espera.classList.add('mozo__msg--espera');
   try {
@@ -200,7 +283,7 @@ async function consultar() {
     if (!r.ok || !datos.respuesta) throw new Error(datos.error || 'sin respuesta');
     historial.push({ role: 'assistant', content: datos.respuesta });
     espera.classList.remove('mozo__msg--espera');
-    espera.textContent = datos.respuesta;
+    escribirRespuesta(espera, datos.respuesta);
   } catch (err) {
     historial.pop();
     espera.classList.remove('mozo__msg--espera');
@@ -209,23 +292,42 @@ async function consultar() {
   }
   pensando = false;
   preguntar.disabled = false;
-  charla.scrollTop = charla.scrollHeight;
+  pregunta.placeholder = 'Preguntá otra cosa…';
+  mostrarDesde(ultimaPregunta);
 }
 
 mozo.querySelector('[data-mozo-form]').addEventListener('submit', (e) => { e.preventDefault(); consultar(); });
+mozo.querySelectorAll('[data-atajo]').forEach((b) => b.addEventListener('click', () => consultar(b.textContent)));
 
-// La pestaña flotante abre y cierra el chat; Escape también lo cierra
-function alternarMozo(abierto) {
+// La pestaña flotante abre y cierra el chat; Escape, el velo o la cruz lo cierran
+const enCelular = matchMedia('(max-width: 520px)');
+function alternarMozo(abierto, { devolverFoco = true } = {}) {
   panel.hidden = !abierto;
+  velo.hidden = !(abierto && enCelular.matches);
   abrir.setAttribute('aria-expanded', String(abierto));
   mozo.classList.toggle('is-abierto', abierto);
-  if (abierto) { pregunta.focus({ preventScroll: true }); charla.scrollTop = charla.scrollHeight; } else abrir.focus({ preventScroll: true });
+  if (abierto) {
+    if (!enCelular.matches) pregunta.focus({ preventScroll: true });
+    if (ultimaPregunta) mostrarDesde(ultimaPregunta);
+  } else if (devolverFoco) abrir.focus({ preventScroll: true });
 }
 abrir.addEventListener('click', () => alternarMozo(panel.hidden));
+document.querySelectorAll('[data-abrir-mozo]').forEach((b) => b.addEventListener('click', () => {
+  mozo.classList.remove('is-escondido');
+  alternarMozo(true);
+}));
+velo.addEventListener('click', () => alternarMozo(false));
 mozo.querySelectorAll('[data-mozo-cerrar]').forEach((el) => el.addEventListener('click', () => {
-  if (!panel.hidden) { panel.hidden = true; abrir.setAttribute('aria-expanded', 'false'); mozo.classList.remove('is-abierto'); }
+  if (!panel.hidden) alternarMozo(false, { devolverFoco: el.tagName === 'BUTTON' });
 }));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) alternarMozo(false); });
+
+// El botón del mozo aparece recién después de la franja de datos, así no tapa la dirección ni el hero
+const franja = document.querySelector('.datos');
+new IntersectionObserver(([e]) => {
+  const pasada = !e.isIntersecting && e.boundingClientRect.top < 0;
+  mozo.classList.toggle('is-escondido', !pasada && panel.hidden);
+}).observe(franja);
 
 const enLista = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
 
@@ -249,5 +351,20 @@ reserva.addEventListener('submit', (e) => {
   aviso.textContent = 'Abriendo WhatsApp…';
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
 });
+
+// Entradas suaves: pocos bloques, una sola vez. Sin JS (o con movimiento reducido) se ven igual.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const bloques = document.querySelectorAll('.nosotros__grilla > div:first-child, .nosotros__foto, .carta__cabeza, .reservas__texto');
+  const ver = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-visible');
+    ver.unobserve(e.target);
+  }), { rootMargin: '0px 0px -10% 0px' });
+  bloques.forEach((b) => {
+    b.classList.add('entra');
+    if (b.classList.contains('nosotros__foto--cava')) b.style.transitionDelay = '.15s';
+    ver.observe(b);
+  });
+}
 
 document.querySelectorAll('[data-anio]').forEach((el) => { el.textContent = new Date().getFullYear(); });

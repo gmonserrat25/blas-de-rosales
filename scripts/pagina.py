@@ -21,14 +21,18 @@ PESTANAS = {
     'postres': 'Postres y café',
     'bebidas': 'Bebidas',
 }
-INICIAL = 'entradas'
+INICIAL = 'lena'
+# Orden de las pestañas: primero lo que promete el título (leña, pastas, vinos); lo de todos los días al final
+ORDEN = ['lena', 'pastas', 'alta-cocina', 'pescados', 'vinos', 'ensaladas', 'entradas', 'minutas', 'postres', 'bebidas']
+NOTAS_AL_MARGEN = {'Cabrito serrano': 'Si venís con tiempo, preguntá por él: al horno con vegetales o a la leña.'}
 
 e = lambda t: escape(t, quote=False)
 
 
 def plato(p):
-    marca = '<span class="plato__marca">Recomendado</span>' if p.get('recomendado') else ''
-    h = f'<li class="plato"><p class="plato__cabeza"><span class="plato__nombre">{e(p["nombre"])}</span>{marca}</p>'
+    marca = '<span class="plato__marca"><svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>Recomendado</span>' if p.get('recomendado') else ''
+    clase = 'plato plato--recomendado' if p.get('recomendado') else 'plato'
+    h = f'<li class="{clase}"><p class="plato__cabeza"><span class="plato__nombre">{e(p["nombre"])}</span>{marca}</p>'
     desc = []
     if p.get('descripcion'):
         desc.append(e(p['descripcion'].replace(' | ', ' · ')))
@@ -36,6 +40,8 @@ def plato(p):
         desc.append(f'<em>{e(p["nota"])}</em>')
     if desc:
         h += f'<p class="plato__desc">{" · ".join(desc)}</p>'
+    if p['nombre'] in NOTAS_AL_MARGEN:
+        h += f'<p class="plato__margen">{e(NOTAS_AL_MARGEN[p["nombre"]])}</p>'
     return h + '</li>'
 
 
@@ -55,13 +61,13 @@ def recuadro(p):
 def grupo(g):
     h = '<section class="grupo">'
     if g['titulo']:
-        h += f'<div class="grupo__cabeza"><h3>{e(g["titulo"])}</h3><span></span></div>'
+        h += f'<div class="grupo__cabeza"><h3><svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>{e(g["titulo"])}</h3><span></span></div>'
     if g.get('nota'):
         h += f'<p class="grupo__nota">{e(g["nota"])}</p>'
     if 'texto' in g:
         h += f'<p class="grupo__texto">{e(g["texto"])}</p><p class="grupo__nota">{e(g["extra"])}</p>'
     elif 'platos' in g:
-        h += '<ul class="platos">' + ''.join(plato(p) for p in g['platos'] if not p.get('destacado') or 'Parrillada' not in p['nombre']) + '</ul>'
+        h += '<ul class="platos">' + ''.join(plato(p) for p in sorted(g['platos'], key=lambda x: not x.get('recomendado')) if not p.get('destacado') or 'Parrillada' not in p['nombre']) + '</ul>'
     elif 'vinos' in g:
         h += '<ul class="platos">' + ''.join(vino(v) for v in g['vinos']) + '</ul>'
     elif 'lista' in g:
@@ -70,7 +76,8 @@ def grupo(g):
 
 
 tabs, paneles = [], []
-for s in datos['secciones']:
+secciones = sorted(datos['secciones'], key=lambda s: ORDEN.index(s['id']) if s['id'] in ORDEN else len(ORDEN))
+for s in secciones:
     sel = s['id'] == INICIAL
     estado = 'aria-selected="true"' if sel else 'aria-selected="false" tabindex="-1"'
     tabs.append(f'<button class="pestana" type="button" role="tab" id="tab-{s["id"]}" aria-controls="{s["id"]}" '

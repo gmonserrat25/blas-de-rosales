@@ -16,10 +16,12 @@
   <link rel="icon" href="img/icono.png" sizes="192x192">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=202609292200">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css?v=202612031730">
 </head>
 <body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wpp" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4C8.7 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/></symbol></svg>
 
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
@@ -45,15 +47,11 @@
       <img class="hero__foto" src="img/parrilla-achuras.jpg" alt="Chorizos, morcillas y achuras dorándose sobre las brasas" fetchpriority="high">
       <div class="hero__velo"></div>
       <div class="envoltura hero__contenido">
-        <p class="hero__volanta">Restaurante en La Falda &nbsp;·&nbsp; desde 2015</p>
-        <h1 class="hero__marca">
-          <svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>
-          <svg class="nombre" role="img" aria-label="Blas de Rosales"><use href="img/logo/marca.svg#nombre"/></svg>
-        </h1>
-        <p class="hero__frase">Carnes a la leña, pastas de la casa <em>y la bodega a la vista</em>.</p>
+        <p class="hero__volanta">La Falda, desde 2015</p>
+        <h1 class="hero__frase">Carnes a la leña, pastas de la casa <em>y la bodega a la vista</em>.</h1>
         <div class="hero__acciones">
           <a class="btn btn--rojo" href="#reservas">Reservar mesa</a>
-          <a class="btn btn--linea-clara" href="#carta">Ver la carta</a>
+          <a class="hero__enlace" href="#carta">Ver la carta</a>
         </div>
       </div>
     </section>
@@ -70,7 +68,7 @@
         </div>
         <div class="dato">
           <dt>Reservas</dt>
-          <dd><a href="https://wa.me/5493548632624" target="_blank" rel="noopener">WhatsApp 03548 15-632624</a><br><a href="https://www.instagram.com/blasderosales/" target="_blank" rel="noopener">@blasderosales</a></dd>
+          <dd><a class="con-wpp" href="https://wa.me/5493548632624" target="_blank" rel="noopener"><svg class="wpp" viewBox="0 0 24 24" aria-hidden="true"><use href="#wpp"/></svg>03548 15-632624</a><br><a href="https://www.instagram.com/blasderosales/" target="_blank" rel="noopener">@blasderosales</a></dd>
         </div>
       </dl>
     </section>
@@ -78,14 +76,19 @@
     <section id="nosotros" class="nosotros envoltura" aria-labelledby="titulo-nosotros">
       <div class="nosotros__grilla">
         <div>
-          <h2 id="titulo-nosotros">Un salón con la cocina a la vista, y <em>un deck para las noches de verano</em>.</h2>
-          <p>Somos lugar gourmet, delicatessen y boutique de vinos sobre avenida España. Desde el salón se ve la cocina: los chefs armando cada plato y el parrillero, atento al fuego desde temprano.</p>
-          <p>En la carta hay carnes a la leña, pastas totalmente caseras, trucha, salmón y risottos. Y la parrillada Blas de Rosales, para dos, con achuras, cortes a la leña y ensalada.</p>
-          <p class="nosotros__nota">Si venís con tiempo, preguntá por el cabrito serrano: al horno con vegetales o a la leña.</p>
+          <h2 id="titulo-nosotros">Un salón que mira a la cocina, y un deck para las noches de verano.</h2>
+          <p>Estamos sobre avenida España: restaurante, delicatessen y vinoteca. Desde las mesas se ve a los chefs armando cada plato y al parrillero, atento al fuego desde temprano.</p>
         </div>
-        <figure class="nosotros__foto">
-          <img src="img/deck-noche.jpg" alt="El deck de madera de noche, con guirnaldas de luces y las mesas llenas" loading="lazy" width="2000" height="1000">
-        </figure>
+        <div class="nosotros__fotos">
+          <figure class="nosotros__foto nosotros__foto--deck">
+            <img src="img/deck-noche.jpg" alt="El deck de madera de noche, con guirnaldas de luces y las mesas llenas" loading="lazy" width="2000" height="1000">
+            <figcaption>El deck, en verano.</figcaption>
+          </figure>
+          <figure class="nosotros__foto nosotros__foto--cava">
+            <img src="img/cava.jpg" alt="La cava: botellas acostadas en casilleros de madera" loading="lazy" width="2000" height="931">
+            <figcaption>La cava, al lado del salón.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -94,6 +97,7 @@
         <h2 id="titulo-carta">La carta</h2>
       </div>
       <div class="pestanas" role="tablist" aria-label="Secciones de la carta" data-pestanas>
+        <svg class="pestanas__rombo rombo" aria-hidden="true" data-rombo><use href="img/logo/marca.svg#rombo"/></svg>
         {{PESTANAS}}
       </div>
       <div class="envoltura carta__cuerpo">
@@ -104,11 +108,9 @@
     <section id="reservas" class="noche reservas" aria-labelledby="titulo-reservas">
       <div class="envoltura reservas__grilla">
         <div class="reservas__texto">
-          <h2 id="titulo-reservas">Reservá tu mesa y <em>te confirmamos por WhatsApp</em>.</h2>
+          <h2 id="titulo-reservas">Reservá tu mesa y te confirmamos por WhatsApp.</h2>
           <p>Elegí el día, la hora y cuántos son. La página arma el mensaje y nosotros te respondemos por el mismo chat.</p>
-          <div class="condiciones">
-            <p class="condicion"><b>Grupos</b><span>Si son más de 8, contanos en las aclaraciones y armamos la mesa.</span></p>
-          </div>
+          <p class="reservas__directo">¿Preferís escribir vos? <a class="con-wpp" href="https://wa.me/5493548632624" target="_blank" rel="noopener"><svg class="wpp" viewBox="0 0 24 24" aria-hidden="true"><use href="#wpp"/></svg>03548 15-632624</a></p>
         </div>
 
         <form class="formulario" data-reserva novalidate>
@@ -146,6 +148,7 @@
               <label class="opcion"><input type="radio" name="personas" value="8"><span>8</span></label>
               <label class="opcion"><input type="radio" name="personas" value="más de 8"><span>+8</span></label>
             </div>
+            <p class="campo__ayuda" data-grupo hidden>Para más de 8, contanos en las aclaraciones y armamos la mesa.</p>
           </div>
           <fieldset class="campo sugeridor" data-sugeridor>
             <legend class="campo__etiqueta">¿Les sugerimos qué pedir? <span class="campo__opcional">Opcional</span></legend>
@@ -153,6 +156,7 @@
               {{GANAS}}
             </div>
             <label class="tilde"><input type="checkbox" name="sin_carne"><span>Alguien de la mesa no come carne</span></label>
+            <p class="sugeridor__mozo">¿Algo más puntual, como un celíaco o un cumpleaños? <button type="button" data-abrir-mozo>Preguntale al mozo</button></p>
             <div class="sugerencia" data-sugerencia hidden>
               <dl class="sugerencia__lista" data-sugerencia-lista aria-live="polite"></dl>
               <div class="sugerencia__pie">
@@ -165,81 +169,67 @@
             <label for="r-notas">Aclaraciones</label>
             <textarea id="r-notas" name="notas" placeholder="En el deck si se puede, silla para bebé, un cumpleaños…"></textarea>
           </div>
-          <button class="btn btn--rojo formulario__enviar" type="submit">Enviar reserva por WhatsApp</button>
+          <button class="btn btn--rojo formulario__enviar" type="submit"><svg class="wpp" viewBox="0 0 24 24" aria-hidden="true"><use href="#wpp"/></svg>Enviar por WhatsApp</button>
           <p class="formulario__aviso" data-aviso role="status"></p>
         </form>
       </div>
     </section>
 
-    <div class="tira noche" aria-label="Algunos platos">
-      <img src="img/carne-lena.jpg" alt="Carne a la leña cortada en tiras, con chimichurri" loading="lazy">
-      <img src="img/sorrentinos-brocoli.jpg" alt="Sorrentinos caseros con brócoli y tomates cherry" loading="lazy">
-      <img src="img/salmon-blas.jpg" alt="Salmón grillado sobre arroz" loading="lazy">
-      <img src="img/cava.jpg" alt="La cava de vinos del salón" loading="lazy">
-    </div>
-
   </main>
 
   <footer id="contacto" class="noche pie">
-    <div class="envoltura pie__grilla">
-      <div class="pie__marca">
-        <a class="nav__marca" href="#inicio" aria-label="Blas de Rosales, inicio">
-          <svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>
-          <svg class="nombre" aria-hidden="true"><use href="img/logo/marca.svg#nombre"/></svg>
-        </a>
-        <p>Carnes a la leña y pastas caseras en La Falda, desde 2015.</p>
-      </div>
-      <div>
-        <h2 class="pie__titulo">La Falda</h2>
-        <address>
-          Av. España 1320<br>
-          X5172 La Falda, Córdoba<br>
-          <a href="tel:+5493548632624">03548 15-632624</a><br>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Blas+de+Rosales,+Av.+Espa%C3%B1a+1320,+La+Falda" target="_blank" rel="noopener">Cómo llegar</a>
-        </address>
-      </div>
-      <div>
-        <h2 class="pie__titulo">Seguinos</h2>
-        <p>
-          <a href="https://www.instagram.com/blasderosales/" target="_blank" rel="noopener">Instagram</a><br>
-          <a href="https://www.tripadvisor.com.ar/Restaurant_Review-g312770-d8609450-Reviews-Blas_de_Rosales-La_Falda_Province_of_Cordoba_Central_Argentina.html" target="_blank" rel="noopener">TripAdvisor</a>
-        </p>
-      </div>
+    <div class="envoltura pie__fila">
+      <a class="nav__marca" href="#inicio" aria-label="Blas de Rosales, inicio">
+        <svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>
+        <svg class="nombre" aria-hidden="true"><use href="img/logo/marca.svg#nombre"/></svg>
+      </a>
+      <ul class="pie__enlaces">
+        <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Blas+de+Rosales,+Av.+Espa%C3%B1a+1320,+La+Falda" target="_blank" rel="noopener">Av. España 1320, La Falda</a></li>
+        <li><a class="con-wpp" href="https://wa.me/5493548632624" target="_blank" rel="noopener"><svg class="wpp" viewBox="0 0 24 24" aria-hidden="true"><use href="#wpp"/></svg>WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/blasderosales/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tripadvisor.com.ar/Restaurant_Review-g312770-d8609450-Reviews-Blas_de_Rosales-La_Falda_Province_of_Cordoba_Central_Argentina.html" target="_blank" rel="noopener">TripAdvisor</a></li>
+      </ul>
     </div>
     <div class="envoltura pie__base">
       <span>© <span data-anio>2026</span> Blas de Rosales</span>
-      <span>Domingo a la noche, cerrado</span>
+      <span class="pie__credito">Sitio web por <a href="https://neurolabs.ar" target="_blank" rel="noreferrer">Neurolabs</a></span>
     </div>
   </footer>
 
-  <div class="mozo" data-mozo>
+  <div class="mozo__velo" data-mozo-velo hidden></div>
+  <div class="mozo is-escondido" data-mozo>
     <section class="mozo__panel" id="mozo-panel" role="dialog" aria-labelledby="mozo-titulo" hidden>
       <header class="mozo__cabeza">
         <div>
           <h2 id="mozo-titulo">Mozo virtual</h2>
-          <p>Te ayuda a elegir qué pedir</p>
+          <p>Consultas sobre la carta</p>
         </div>
         <button class="mozo__cerrar" type="button" data-mozo-cerrar aria-label="Cerrar el chat">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
         </button>
       </header>
       <div class="mozo__charla" data-charla aria-live="polite">
-        <p class="mozo__msg mozo__msg--mozo">Buenas, soy el mozo virtual de Blas de Rosales. Contame cuántos son y qué se les antoja, y les sugiero qué pedir.</p>
+        <p class="mozo__msg mozo__msg--mozo">Buenas. Preguntame lo que quieras de la carta: algo sin TACC, un cumpleaños, qué vino va con cada plato.</p>
+        <div class="mozo__atajos" data-atajos>
+          <button type="button" data-atajo>¿Qué hay sin TACC?</button>
+          <button type="button" data-atajo>Venimos por un cumpleaños</button>
+          <button type="button" data-atajo>¿Qué vino va con el cabrito?</button>
+        </div>
       </div>
       <form class="mozo__entrada" data-mozo-form>
         <label class="mozo__sr" for="mozo-pregunta">Tu consulta</label>
-        <input id="mozo-pregunta" type="text" maxlength="500" autocomplete="off" placeholder="Somos cuatro y uno no come carne" data-pregunta>
-        <button class="btn btn--rojo btn--chico" type="submit" data-preguntar>Enviar</button>
+        <input id="mozo-pregunta" type="text" maxlength="500" autocomplete="off" placeholder="Escribí tu consulta…" data-pregunta>
+        <button class="mozo__enviar" type="submit" data-preguntar>Enviar</button>
       </form>
       <p class="mozo__nota">Te responde una IA que conoce la carta. Con alergias o celiaquía, confirmalo con el salón. <a href="#reservas" data-mozo-cerrar>Reservar una mesa</a></p>
     </section>
-    <button class="mozo__abrir" type="button" data-mozo-abrir aria-expanded="false" aria-controls="mozo-panel">
+    <button class="mozo__abrir" type="button" data-mozo-abrir aria-expanded="false" aria-controls="mozo-panel" aria-label="Mozo virtual: consultas sobre la carta">
       <svg class="rombo" width="14" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>
-      <span>Charlá con nuestro <b>mozo virtual</b></span>
+      <span>Mozo <span class="mozo__virtual">virtual</span></span>
     </button>
   </div>
 
   <script type="application/json" id="sugerencias">{{SUGERENCIAS}}</script>
-  <script src="js/sitio.js?v=202609292200" defer></script>
+  <script src="js/sitio.js?v=202612031730" defer></script>
 </body>
 </html>
