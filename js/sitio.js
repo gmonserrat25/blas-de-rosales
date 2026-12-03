@@ -8,6 +8,30 @@ const marcarNav = () => nav.classList.toggle('is-pegada', window.scrollY > 8);
 marcarNav();
 window.addEventListener('scroll', marcarNav, { passive: true });
 
+// En el celular, el "Reservar mesa" del menú se esconde mientras se ve el del hero
+const hero = document.getElementById('inicio');
+new IntersectionObserver(([e]) => nav.classList.toggle('con-hero', e.isIntersecting), {
+  rootMargin: `-${nav.offsetHeight}px 0px -45% 0px`,
+}).observe(hero.querySelector('.hero__acciones'));
+
+// En el celular, las listas largas de la carta muestran 6 y un botón para ver el resto
+if (matchMedia('(max-width: 780px)').matches) {
+  document.querySelectorAll('.carta .platos:not(.platos--lista)').forEach((ul) => {
+    const platos = [...ul.children];
+    if (platos.length <= 8) return;
+    platos.slice(6).forEach((p) => p.classList.add('is-recortado'));
+    const mas = document.createElement('button');
+    mas.type = 'button';
+    mas.className = 'platos__mas';
+    mas.textContent = `Ver los ${platos.length} platos`;
+    mas.addEventListener('click', () => {
+      platos.forEach((p) => p.classList.remove('is-recortado'));
+      mas.remove();
+    });
+    ul.after(mas);
+  });
+}
+
 // Carta en pestañas
 const lista = document.querySelector('[data-pestanas]');
 const pestanas = [...lista.querySelectorAll('[role="tab"]')];
