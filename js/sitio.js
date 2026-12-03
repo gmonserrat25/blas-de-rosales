@@ -36,6 +36,19 @@ if (matchMedia('(max-width: 780px)').matches) {
 const lista = document.querySelector('[data-pestanas]');
 const pestanas = [...lista.querySelectorAll('[role="tab"]')];
 const carta = document.getElementById('carta');
+const rombo = lista.querySelector('[data-rombo]');
+
+// El rombo de la marca se para debajo del centro del texto de la pestaña activa
+function ubicarRombo(pestana) {
+  const estilo = getComputedStyle(pestana);
+  const izq = pestana.offsetLeft + parseFloat(estilo.paddingLeft);
+  const ancho = pestana.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+  rombo.style.setProperty('--x', `${izq + ancho / 2 - rombo.getBoundingClientRect().width / 2}px`);
+}
+const activa = () => pestanas.find((p) => p.getAttribute('aria-selected') === 'true');
+ubicarRombo(activa());
+window.addEventListener('resize', () => ubicarRombo(activa()));
+document.fonts?.ready.then(() => ubicarRombo(activa()));
 
 function elegir(pestana, { enfocar = false, subir = false } = {}) {
   pestanas.forEach((p) => {
@@ -46,6 +59,7 @@ function elegir(pestana, { enfocar = false, subir = false } = {}) {
   });
   if (enfocar) pestana.focus();
   pestana.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  ubicarRombo(pestana);
   // Si se cambia de pestaña con la lista ya pegada arriba, volver al principio de la carta
   if (subir && lista.getBoundingClientRect().top <= nav.offsetHeight + 1) {
     const cuerpo = lista.nextElementSibling;
@@ -224,13 +238,14 @@ function mostrarDesde(el) {
 function escribirRespuesta(el, texto) {
   const renglones = texto.split('\n').map((r) => r.trim()).filter(Boolean);
   const conRotulo = renglones.map((r) => r.match(/^([^:]{2,28}):\s+(.+)$/));
-  if (!conRotulo.some(Boolean)) { el.textContent = texto; return; }
+  // Los avisos (celiaquía, alergias, "confirmalo con el salón") van en tono menor
+  const esAviso = (r) => /celiac|cel[ií]ac|alerg|TACC|confirm/i.test(r);
   el.classList.add('is-lista');
   el.replaceChildren(...renglones.map((r, i) => {
     const m = conRotulo[i];
     if (!m) {
       const suelto = document.createElement('span');
-      suelto.className = 'mozo__suelto';
+      suelto.className = esAviso(r) ? 'mozo__aviso' : 'mozo__suelto';
       suelto.textContent = r;
       return suelto;
     }
