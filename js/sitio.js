@@ -70,6 +70,12 @@ function revisarDomingo() {
 dia.addEventListener('change', revisarDomingo);
 revisarDomingo();
 
+// Con +8 aparece la aclaración de grupos
+const ayudaGrupo = reserva.querySelector('[data-grupo]');
+[...reserva.elements.personas].forEach((x) => x.addEventListener('change', () => {
+  ayudaGrupo.hidden = reserva.elements.personas.value !== 'más de 8';
+}));
+
 // Sugeridor: con las ganas, cuántos son y si alguien no come carne, arma una idea de qué pedir.
 // Los platos salen de datos/sugerencias.json (los embebe scripts/pagina.py).
 const SUG = JSON.parse(document.getElementById('sugerencias').textContent);
@@ -180,14 +186,24 @@ function burbuja(quien, texto) {
   return p;
 }
 
-async function consultar() {
-  const texto = pregunta.value.trim();
+const atajos = mozo.querySelector('[data-atajos]');
+const velo = document.querySelector('[data-mozo-velo]');
+let ultimaPregunta = null;
+
+// Deja la pregunta del cliente arriba, para leer la respuesta desde el principio
+function mostrarDesde(el) {
+  charla.scrollTop = Math.max(0, el.offsetTop - charla.offsetTop - 12);
+}
+
+async function consultar(desdeAtajo) {
+  const texto = (desdeAtajo ?? pregunta.value).trim();
   if (!texto || pensando) return;
   pensando = true;
   preguntar.disabled = true;
   pregunta.value = '';
+  atajos.hidden = true;
   historial.push({ role: 'user', content: texto });
-  burbuja('cliente', texto);
+  ultimaPregunta = burbuja('cliente', texto);
   const espera = burbuja('mozo', 'Pensando…');
   espera.classList.add('mozo__msg--espera');
   try {
@@ -209,23 +225,37 @@ async function consultar() {
   }
   pensando = false;
   preguntar.disabled = false;
-  charla.scrollTop = charla.scrollHeight;
+  mostrarDesde(ultimaPregunta);
 }
 
 mozo.querySelector('[data-mozo-form]').addEventListener('submit', (e) => { e.preventDefault(); consultar(); });
+mozo.querySelectorAll('[data-atajo]').forEach((b) => b.addEventListener('click', () => consultar(b.textContent)));
 
-// La pestaña flotante abre y cierra el chat; Escape también lo cierra
-function alternarMozo(abierto) {
+// La pestaña flotante abre y cierra el chat; Escape, el velo o la cruz lo cierran
+const enCelular = matchMedia('(max-width: 520px)');
+function alternarMozo(abierto, { devolverFoco = true } = {}) {
   panel.hidden = !abierto;
+  velo.hidden = !(abierto && enCelular.matches);
   abrir.setAttribute('aria-expanded', String(abierto));
   mozo.classList.toggle('is-abierto', abierto);
-  if (abierto) { pregunta.focus({ preventScroll: true }); charla.scrollTop = charla.scrollHeight; } else abrir.focus({ preventScroll: true });
+  if (abierto) {
+    if (!enCelular.matches) pregunta.focus({ preventScroll: true });
+    if (ultimaPregunta) mostrarDesde(ultimaPregunta);
+  } else if (devolverFoco) abrir.focus({ preventScroll: true });
 }
 abrir.addEventListener('click', () => alternarMozo(panel.hidden));
+velo.addEventListener('click', () => alternarMozo(false));
 mozo.querySelectorAll('[data-mozo-cerrar]').forEach((el) => el.addEventListener('click', () => {
-  if (!panel.hidden) { panel.hidden = true; abrir.setAttribute('aria-expanded', 'false'); mozo.classList.remove('is-abierto'); }
+  if (!panel.hidden) alternarMozo(false, { devolverFoco: el.tagName === 'BUTTON' });
 }));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) alternarMozo(false); });
+
+// El botón del mozo aparece recién después de la franja de datos, así no tapa la dirección ni el hero
+const franja = document.querySelector('.datos');
+new IntersectionObserver(([e]) => {
+  const pasada = !e.isIntersecting && e.boundingClientRect.top < 0;
+  mozo.classList.toggle('is-escondido', !pasada && panel.hidden);
+}).observe(franja);
 
 const enLista = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
 

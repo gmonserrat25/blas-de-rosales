@@ -27,7 +27,7 @@ e = lambda t: escape(t, quote=False)
 
 
 def plato(p):
-    marca = '<span class="plato__marca">Recomendado</span>' if p.get('recomendado') else ''
+    marca = '<span class="plato__marca"><svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>Recomendado</span>' if p.get('recomendado') else ''
     h = f'<li class="plato"><p class="plato__cabeza"><span class="plato__nombre">{e(p["nombre"])}</span>{marca}</p>'
     desc = []
     if p.get('descripcion'):
