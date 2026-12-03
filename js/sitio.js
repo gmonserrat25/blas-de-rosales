@@ -253,6 +253,7 @@ async function consultar(desdeAtajo) {
   }
   pensando = false;
   preguntar.disabled = false;
+  pregunta.placeholder = 'Preguntá otra cosa…';
   mostrarDesde(ultimaPregunta);
 }
 
@@ -272,6 +273,10 @@ function alternarMozo(abierto, { devolverFoco = true } = {}) {
   } else if (devolverFoco) abrir.focus({ preventScroll: true });
 }
 abrir.addEventListener('click', () => alternarMozo(panel.hidden));
+document.querySelectorAll('[data-abrir-mozo]').forEach((b) => b.addEventListener('click', () => {
+  mozo.classList.remove('is-escondido');
+  alternarMozo(true);
+}));
 velo.addEventListener('click', () => alternarMozo(false));
 mozo.querySelectorAll('[data-mozo-cerrar]').forEach((el) => el.addEventListener('click', () => {
   if (!panel.hidden) alternarMozo(false, { devolverFoco: el.tagName === 'BUTTON' });
@@ -307,5 +312,20 @@ reserva.addEventListener('submit', (e) => {
   aviso.textContent = 'Abriendo WhatsApp…';
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
 });
+
+// Entradas suaves: pocos bloques, una sola vez. Sin JS (o con movimiento reducido) se ven igual.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const bloques = document.querySelectorAll('.nosotros__grilla > div:first-child, .nosotros__foto, .carta__cabeza, .reservas__texto');
+  const ver = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-visible');
+    ver.unobserve(e.target);
+  }), { rootMargin: '0px 0px -10% 0px' });
+  bloques.forEach((b) => {
+    b.classList.add('entra');
+    if (b.classList.contains('nosotros__foto--cava')) b.style.transitionDelay = '.15s';
+    ver.observe(b);
+  });
+}
 
 document.querySelectorAll('[data-anio]').forEach((el) => { el.textContent = new Date().getFullYear(); });

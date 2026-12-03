@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=202612031300">
+  <link rel="stylesheet" href="css/estilos.css?v=202612031430">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
         <h1 class="hero__frase">Carnes a la leña, pastas de la casa <em>y la bodega a la vista</em>.</h1>
         <div class="hero__acciones">
           <a class="btn btn--rojo" href="#reservas">Reservar mesa</a>
-          <a class="btn btn--linea-clara" href="#carta">Ver la carta</a>
+          <a class="hero__enlace" href="#carta">Ver la carta</a>
         </div>
       </div>
     </section>
@@ -76,16 +76,20 @@
     <section id="nosotros" class="nosotros envoltura" aria-labelledby="titulo-nosotros">
       <div class="nosotros__grilla">
         <div>
-          <h2 id="titulo-nosotros">Un salón con la cocina a la vista, y un deck para las noches de verano.</h2>
-          <p>Somos lugar gourmet, delicatessen y boutique de vinos sobre avenida España. Desde el salón se ve la cocina: los chefs armando cada plato y el parrillero, atento al fuego desde temprano.</p>
-          <p>En la carta hay carnes a la leña, pastas totalmente caseras, trucha, salmón y risottos. Y la parrillada Blas de Rosales, para dos, con achuras, cortes a la leña y ensalada.</p>
+          <h2 id="titulo-nosotros">Un salón que mira a la cocina, y un deck para las noches de verano.</h2>
+          <p>Estamos sobre avenida España: restaurante, delicatessen y vinoteca. Desde las mesas se ve a los chefs armando cada plato y al parrillero, atento al fuego desde temprano.</p>
           <p class="nosotros__nota">Si venís con tiempo, preguntá por el cabrito serrano: al horno con vegetales o a la leña.</p>
         </div>
-        <figure class="nosotros__foto">
-          <img src="img/deck-noche.jpg" alt="El deck de madera de noche, con guirnaldas de luces y las mesas llenas" loading="lazy" width="2000" height="1000">
-          <img class="nosotros__bodega" src="img/cava.jpg" alt="La bodega del salón: botellas acostadas en casilleros de madera" loading="lazy" width="2000" height="931">
-          <figcaption>La bodega, a la vista desde las mesas.</figcaption>
-        </figure>
+        <div class="nosotros__fotos">
+          <figure class="nosotros__foto nosotros__foto--deck">
+            <img src="img/deck-noche.jpg" alt="El deck de madera de noche, con guirnaldas de luces y las mesas llenas" loading="lazy" width="2000" height="1000">
+            <figcaption>El deck, en verano.</figcaption>
+          </figure>
+          <figure class="nosotros__foto nosotros__foto--cava">
+            <img src="img/cava.jpg" alt="La cava: botellas acostadas en casilleros de madera" loading="lazy" width="2000" height="931">
+            <figcaption>La cava, al lado del salón.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -104,7 +108,7 @@
     <section id="reservas" class="noche reservas" aria-labelledby="titulo-reservas">
       <div class="envoltura reservas__grilla">
         <div class="reservas__texto">
-          <h2 id="titulo-reservas">Reservá tu mesa y <em>te confirmamos por WhatsApp</em>.</h2>
+          <h2 id="titulo-reservas">Reservá tu mesa y te confirmamos por WhatsApp.</h2>
           <p>Elegí el día, la hora y cuántos son. La página arma el mensaje y nosotros te respondemos por el mismo chat.</p>
         </div>
 
@@ -151,6 +155,7 @@
               {{GANAS}}
             </div>
             <label class="tilde"><input type="checkbox" name="sin_carne"><span>Alguien de la mesa no come carne</span></label>
+            <p class="sugeridor__mozo">¿Algo más puntual, como un celíaco o un cumpleaños? <button type="button" data-abrir-mozo>Preguntale al mozo</button></p>
             <div class="sugerencia" data-sugerencia hidden>
               <dl class="sugerencia__lista" data-sugerencia-lista aria-live="polite"></dl>
               <div class="sugerencia__pie">
@@ -228,13 +233,13 @@
       </form>
       <p class="mozo__nota">Te responde una IA que conoce la carta. Con alergias o celiaquía, confirmalo con el salón. <a href="#reservas" data-mozo-cerrar>Reservar una mesa</a></p>
     </section>
-    <button class="mozo__abrir" type="button" data-mozo-abrir aria-expanded="false" aria-controls="mozo-panel">
+    <button class="mozo__abrir" type="button" data-mozo-abrir aria-expanded="false" aria-controls="mozo-panel" aria-label="Mozo virtual: te ayuda a elegir qué pedir">
       <svg class="rombo" width="14" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>
       <span>Mozo virtual</span>
     </button>
   </div>
 
   <script type="application/json" id="sugerencias">{{SUGERENCIAS}}</script>
-  <script src="js/sitio.js?v=202612031300" defer></script>
+  <script src="js/sitio.js?v=202612031430" defer></script>
 </body>
 </html>
