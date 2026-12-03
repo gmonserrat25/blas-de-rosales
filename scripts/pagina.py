@@ -61,7 +61,7 @@ def recuadro(p):
 def grupo(g):
     h = '<section class="grupo">'
     if g['titulo']:
-        h += f'<div class="grupo__cabeza"><h3><svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>{e(g["titulo"])}</h3><span></span></div>'
+        h += f'<div class="grupo__cabeza"><h3>{e(g["titulo"])}</h3><span></span></div>'
     if g.get('nota'):
         h += f'<p class="grupo__nota">{e(g["nota"])}</p>'
     if 'texto' in g:
@@ -84,6 +84,8 @@ for s in secciones:
                 f'{estado}>{e(PESTANAS.get(s["id"], s["titulo"]))}</button>')
     oculto = '' if sel else ' hidden'
     h = f'<div class="panel" role="tabpanel" id="{s["id"]}" aria-labelledby="tab-{s["id"]}"{oculto}>'
+    if s.get('frase') and s['id'] == 'vinos':
+        h += f'<p class="panel__frase panel__frase--apertura">{e(s["frase"])}</p>'
     if s.get('nota'):
         h += f'<p class="panel__nota">{e(s["nota"])}.</p>'
     parrillada = [p for g in s['grupos'] for p in g.get('platos', []) if p.get('destacado') and 'Parrillada' in p['nombre']]
@@ -92,7 +94,7 @@ for s in secciones:
     h += ''.join(grupo(g) for g in s['grupos'])
     if s.get('aclaracion'):
         h += f'<p class="grupo__nota panel__aclaracion">{e(s["aclaracion"])}</p>'
-    if s.get('frase'):
+    if s.get('frase') and s['id'] != 'vinos':
         h += f'<p class="panel__frase">{e(s["frase"])}</p>'
     paneles.append(h + '</div>')
 
