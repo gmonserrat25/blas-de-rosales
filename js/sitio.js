@@ -261,7 +261,7 @@ function escribirRespuesta(el, texto) {
     rotulo.textContent = m[1];
     const plato = document.createElement('span');
     plato.className = 'mozo__linea';
-    plato.append(...conPlatos(m[2]));
+    plato.append(...conPlatos(m[2].charAt(0).toUpperCase() + m[2].slice(1)));
     item.append(rotulo, plato);
     return item;
   }));
@@ -346,13 +346,6 @@ new IntersectionObserver(([e]) => {
   const pasada = !e.isIntersecting && e.boundingClientRect.top < 0;
   mozo.classList.toggle('is-escondido', !pasada && panel.hidden);
 }).observe(franja);
-let ultimoY = window.scrollY;
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  if (Math.abs(y - ultimoY) < 12) return;
-  mozo.classList.toggle('is-compacto', y > ultimoY && enCelular.matches);
-  ultimoY = y;
-}, { passive: true });
 new IntersectionObserver(([e]) => mozo.classList.toggle('en-reserva', e.isIntersecting), { threshold: .25 })
   .observe(document.getElementById('reservas'));
 
