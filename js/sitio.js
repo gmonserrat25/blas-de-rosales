@@ -23,7 +23,7 @@ if (matchMedia('(max-width: 780px)').matches) {
     const mas = document.createElement('button');
     mas.type = 'button';
     mas.className = 'platos__mas';
-    mas.textContent = `Ver los ${platos.length} platos`;
+    mas.textContent = `Ver los ${platos.length} ${ul.closest('#vinos') ? 'vinos' : 'platos'}`;
     mas.addEventListener('click', () => {
       platos.forEach((p) => p.classList.remove('is-recortado'));
       mas.remove();
@@ -58,12 +58,12 @@ function elegir(pestana, { enfocar = false, subir = false } = {}) {
     document.getElementById(p.getAttribute('aria-controls')).hidden = !activa;
   });
   if (enfocar) pestana.focus();
-  pestana.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  pestana.scrollIntoView({ block: 'nearest', inline: 'center' });
   ubicarRombo(pestana);
   // Si se cambia de pestaña con la lista ya pegada arriba, volver al principio de la carta
   if (subir && lista.getBoundingClientRect().top <= nav.offsetHeight + 1) {
     const cuerpo = lista.nextElementSibling;
-    window.scrollTo({ top: cuerpo.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - lista.offsetHeight - 24 });
+    window.scrollTo({ top: cuerpo.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - lista.offsetHeight, behavior: 'instant' });
   }
 }
 
@@ -261,7 +261,7 @@ function escribirRespuesta(el, texto) {
     rotulo.textContent = m[1];
     const plato = document.createElement('span');
     plato.className = 'mozo__linea';
-    plato.append(...conPlatos(m[2]));
+    plato.append(...conPlatos(m[2].charAt(0).toUpperCase() + m[2].slice(1)));
     item.append(rotulo, plato);
     return item;
   }));
@@ -346,6 +346,8 @@ new IntersectionObserver(([e]) => {
   const pasada = !e.isIntersecting && e.boundingClientRect.top < 0;
   mozo.classList.toggle('is-escondido', !pasada && panel.hidden);
 }).observe(franja);
+new IntersectionObserver(([e]) => mozo.classList.toggle('en-reserva', e.isIntersecting), { threshold: .25 })
+  .observe(document.getElementById('reservas'));
 
 const enLista = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
 
