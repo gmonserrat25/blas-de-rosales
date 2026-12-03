@@ -152,7 +152,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nosotros__fotos { display: contents; }
 .nosotros__grilla > div:first-child { grid-column: 1; grid-row: 1; }
 .nosotros__foto--deck { grid-column: 2; grid-row: 1 / span 2; }
-.nosotros__foto--cava { grid-column: 1; grid-row: 2; align-self: start; margin-top: 1rem; }
+.nosotros__foto--cava { grid-column: 1; grid-row: 2; align-self: end; }
 .nosotros h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; margin-bottom: 1.3rem; }
 .nosotros p { max-width: 60ch; color: var(--tinta-2); }
 .nosotros p + p { margin-top: 1rem; }
@@ -405,7 +405,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .mozo__enviar:hover { background: var(--rojo-oscuro); }
 .mozo__enviar:disabled { opacity: .5; cursor: default; }
 .mozo__nota { margin: 0; padding: 0 1.15rem 1rem; font-size: .78rem; color: var(--hueso-2); }
-.mozo__nota a { color: var(--hueso); text-underline-offset: .25em; }
+.mozo__nota a, .mozo__nota a:visited { color: var(--hueso); text-decoration: underline; text-underline-offset: .25em; }
 .mozo__nota a:hover { color: var(--rojo-claro); }
 .mozo__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* en el celular el chat es una hoja que sube desde abajo, a todo el ancho, con la página velada detrás */
@@ -443,8 +443,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pie a:not(.nav__marca) { color: var(--hueso-2); text-decoration: none; border-bottom: 1px solid var(--noche-3); }
 .pie a:not(.nav__marca):hover { color: var(--rojo-claro); border-bottom-color: var(--rojo-claro); }
 .pie__base {
-  margin-top: 1.8rem; padding-top: 1.1rem; border-top: 1px solid var(--noche-2);
-  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .78rem; color: var(--hueso-2);
+  margin-top: 1.8rem; padding-top: 1.1rem;
+  background: linear-gradient(var(--noche-2), var(--noche-2)) top center / calc(100% - 2 * var(--margen)) 1px no-repeat;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; font-size: .78rem; color: var(--hueso-2);
 }
 .pie__credito { font-size: 11px; letter-spacing: .06em; color: rgba(169, 159, 144, .7); }
 .pie .pie__credito a { color: inherit; border-bottom: 0; }

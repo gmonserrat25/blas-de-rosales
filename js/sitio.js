@@ -62,8 +62,8 @@ function elegir(pestana, { enfocar = false, subir = false } = {}) {
   ubicarRombo(pestana);
   // Si se cambia de pestaña con la lista ya pegada arriba, volver al principio de la carta
   if (subir && lista.getBoundingClientRect().top <= nav.offsetHeight + 1) {
-    const abierto = document.getElementById(pestana.getAttribute('aria-controls'));
-    window.scrollTo({ top: abierto.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - lista.offsetHeight - 24, behavior: 'instant' });
+    const cuerpo = lista.nextElementSibling;
+    window.scrollTo({ top: cuerpo.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - lista.offsetHeight, behavior: 'instant' });
   }
 }
 
