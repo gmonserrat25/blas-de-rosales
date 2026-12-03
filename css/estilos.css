@@ -347,10 +347,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .mozo__msg--mozo.is-lista { display: grid; gap: .55rem; white-space: normal; }
 .mozo__item { display: grid; gap: .05rem; }
 .mozo__rotulo { font-size: .8rem; font-weight: 500; color: var(--hueso-2); }
-.mozo__plato { color: var(--hueso); }
 .mozo__suelto { color: var(--hueso); }
-.mozo__plato { font-weight: 500; }
-.mozo__aviso { font-size: .86rem; color: var(--hueso-2); }
+.mozo__linea { color: var(--hueso); }
+.mozo__plato { font-weight: 700; color: var(--hueso); }
+.mozo__aviso { margin-top: .2rem; padding-top: .6rem; border-top: 1px solid var(--noche-3); font-size: .8rem; color: var(--hueso-2); }
 .mozo__msg--mozo.is-lista { gap: .8rem; }
 .mozo__atajos { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .15rem; }
 .mozo__atajos[hidden] { display: none; }
