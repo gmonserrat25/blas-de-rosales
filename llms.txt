@@ -1,0 +1,17 @@
+# Blas de Rosales
+
+> Restaurante en La Falda, Córdoba. Carnes a la leña, pastas caseras, pescados y risottos, con la bodega a la vista, salón y deck al aire libre.
+
+## Datos
+
+- Rubro: Restaurante de carnes a la leña y pastas caseras
+- Dirección: Av. España 1320, La Falda, Córdoba, Argentina
+- Teléfono: +54 3548 632624
+- Horarios: Mediodía todos los días de 13 a 15 h; noche de lunes a sábado de 21 a 23 h (domingo a la noche cerrado)
+- Cómo llegar: https://www.google.com/maps/dir/?api=1&destination=Blas+de+Rosales,+Av.+Espa%C3%B1a+1320,+La+Falda
+- Redes: https://www.instagram.com/blasderosales/
+- Redes: https://www.tripadvisor.com.ar/Restaurant_Review-g312770-d8609450-Reviews-Blas_de_Rosales-La_Falda_Province_of_Cordoba_Central_Argentina.html
+
+## Páginas
+
+- [Inicio](https://blas-de-rosales.vercel.app/): Blas de Rosales
