@@ -121,7 +121,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero__enlace:hover { text-decoration-color: var(--hueso); }
 @media (max-width: 520px) {
   .hero { min-height: 540px; }
-  .hero__foto { object-position: 62% 88%; }
+  .hero__foto { object-position: 70% 62%; }
   .hero__acciones .btn { flex: 1 1 100%; min-height: 3.1rem; }
   .hero__acciones .hero__enlace { margin-inline: auto; padding-block: .4rem; }
 }
@@ -190,9 +190,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   translate: var(--x, -40px) 0; transition: translate .35s cubic-bezier(.2, .7, .2, 1);
 }
 .pestana:focus-visible { outline-offset: -4px; }
-@media (max-width: 780px) { .pestanas { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); } }
+@media (max-width: 780px) {
+  .pestanas::after {
+    content: ""; position: sticky; right: 0; flex: none; width: 2.6rem; margin-left: -2.6rem; pointer-events: none;
+    background: linear-gradient(90deg, rgba(244, 239, 230, 0), var(--papel) 85%);
+  }
+}
 
 .carta__cuerpo { padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem); min-height: 30rem; }
+@media (max-width: 520px) { .carta__cuerpo { padding-bottom: 6rem; } }
+.mozo.en-reserva:not(.is-abierto) { opacity: 0; translate: 0 .6rem; pointer-events: none; }
 .panel__nota { color: var(--tinta-2); font-style: italic; margin-bottom: 1.4rem; }
 .grupo + .grupo { margin-top: clamp(2.8rem, 5vw, 4rem); }
 .grupo__cabeza { display: flex; align-items: baseline; gap: 1rem; margin-bottom: .5rem; }
@@ -236,6 +243,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   min-height: 44px; padding: .5rem 1.2rem; font-family: var(--f-titulos); font-weight: 500; font-size: .92rem; color: var(--tinta);
 }
 .platos__mas:hover { border-color: var(--tinta-2); }
+#vinos .platos__mas { color: var(--hueso); border-color: var(--noche-3); }
+#vinos .platos__mas:hover { border-color: var(--hueso-2); }
 .plato__margen { margin-top: .4rem; font-family: var(--f-serif); font-style: italic; font-size: 1rem; color: var(--tinta); max-width: 46ch; }
 .plato__margen::before { content: "— "; color: var(--rojo); }
 .plato__desc { font-size: .9rem; line-height: 1.5; color: var(--tinta-2); margin-top: .2rem; max-width: 52ch; }
@@ -290,9 +299,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .opcion input:focus-visible + span { outline: 2px solid var(--rojo-claro); outline-offset: 2px; }
 .campo .opcion--texto, .campo .tilde { font-family: var(--f-texto); letter-spacing: normal; text-transform: none; }
 .opcion--texto span { padding-inline: 1rem; font-size: .92rem; }
-.sugeridor .opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.sugeridor .opcion--texto span { padding-inline: .6rem; text-align: center; }
-@media (max-width: 420px) { .sugeridor .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sugeridor .opciones { display: flex; flex-wrap: wrap; }
+.opcion--alterna { align-self: start; margin-top: .2rem; }
 
 /* sugeridor: vive adentro del formulario, con las mismas piezas */
 .sugeridor { border: 0; margin: 0; padding: 0; gap: .6rem; }
@@ -436,7 +444,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin-top: 1.8rem; padding-top: 1.1rem; border-top: 1px solid var(--noche-2);
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .78rem; color: var(--hueso-2);
 }
-.pie__credito { font-size: 10px; letter-spacing: .08em; color: rgba(169, 159, 144, .5); }
+.pie__credito { font-size: 11px; letter-spacing: .06em; color: rgba(169, 159, 144, .7); }
 .pie .pie__credito a { color: inherit; border-bottom: 0; }
 .pie .pie__credito a:hover { color: var(--hueso-2); }
 @media (max-width: 520px) { .pie__enlaces { flex-direction: column; } }
