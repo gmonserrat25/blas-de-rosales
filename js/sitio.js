@@ -62,8 +62,8 @@ function elegir(pestana, { enfocar = false, subir = false } = {}) {
   ubicarRombo(pestana);
   // Si se cambia de pestaña con la lista ya pegada arriba, volver al principio de la carta
   if (subir && lista.getBoundingClientRect().top <= nav.offsetHeight + 1) {
-    const cuerpo = lista.nextElementSibling;
-    window.scrollTo({ top: cuerpo.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - lista.offsetHeight - 24 });
+    const abierto = document.getElementById(pestana.getAttribute('aria-controls'));
+    window.scrollTo({ top: abierto.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - lista.offsetHeight - 24, behavior: 'instant' });
   }
 }
 
@@ -346,6 +346,13 @@ new IntersectionObserver(([e]) => {
   const pasada = !e.isIntersecting && e.boundingClientRect.top < 0;
   mozo.classList.toggle('is-escondido', !pasada && panel.hidden);
 }).observe(franja);
+let ultimoY = window.scrollY;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (Math.abs(y - ultimoY) < 12) return;
+  mozo.classList.toggle('is-compacto', y > ultimoY && enCelular.matches);
+  ultimoY = y;
+}, { passive: true });
 new IntersectionObserver(([e]) => mozo.classList.toggle('en-reserva', e.isIntersecting), { threshold: .25 })
   .observe(document.getElementById('reservas'));
 

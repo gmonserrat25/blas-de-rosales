@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=202612032100">
+  <link rel="stylesheet" href="css/estilos.css?v=202612032200">
 <!-- seo-ia:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "@id": "https://blas-de-rosales.vercel.app/#negocio", "name": "Blas de Rosales", "description": "Restaurante en La Falda, Córdoba. Carnes a la leña, pastas caseras, pescados y risottos, con la bodega a la vista, salón y deck al aire libre.", "url": "https://blas-de-rosales.vercel.app", "address": {"@type": "PostalAddress", "streetAddress": "Av. España 1320", "addressLocality": "La Falda", "addressRegion": "Córdoba", "postalCode": "5172", "addressCountry": "AR"}, "telephone": "+54 3548 632624", "image": "https://blas-de-rosales.vercel.app/img/og-logo.jpg", "servesCuisine": ["Parrilla", "Pastas caseras", "Pescados", "Risottos"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "13:00", "closes": "15:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "21:00", "closes": "23:00"}], "sameAs": ["https://www.instagram.com/blasderosales/", "https://www.tripadvisor.com.ar/Restaurant_Review-g312770-d8609450-Reviews-Blas_de_Rosales-La_Falda_Province_of_Cordoba_Central_Argentina.html", "https://www.google.com/maps/dir/?api=1&destination=Blas+de+Rosales,+Av.+Espa%C3%B1a+1320,+La+Falda"], "areaServed": {"@type": "City", "name": "La Falda"}}</script>
 <!-- seo-ia:end -->
@@ -52,7 +52,7 @@
       <div class="hero__velo"></div>
       <div class="envoltura hero__contenido">
         <p class="hero__volanta">La Falda, desde 2015</p>
-        <h1 class="hero__frase">Carnes a la leña, pastas de la casa <em>y la bodega a la vista</em>.</h1>
+        <h1 class="hero__frase">Carnes a la leña, pastas de la casa y la bodega a la vista.</h1>
         <div class="hero__acciones">
           <a class="btn btn--rojo" href="#reservas">Reservar mesa</a>
           <a class="hero__enlace" href="#carta">Ver la carta</a>
@@ -99,6 +99,7 @@
     <section id="carta" class="carta" aria-labelledby="titulo-carta">
       <div class="envoltura carta__cabeza">
         <h2 id="titulo-carta">La carta</h2>
+        <p class="carta__leyenda"><svg class="rombo" aria-hidden="true"><use href="img/logo/marca.svg#rombo"/></svg>Recomendado de la casa</p>
       </div>
       <div class="pestanas" role="tablist" aria-label="Secciones de la carta" data-pestanas>
         <svg class="pestanas__rombo rombo" aria-hidden="true" data-rombo><use href="img/logo/marca.svg#rombo"/></svg>
@@ -150,7 +151,7 @@
               <label class="opcion"><input type="radio" name="personas" value="6"><span>6</span></label>
               <label class="opcion"><input type="radio" name="personas" value="7"><span>7</span></label>
               <label class="opcion"><input type="radio" name="personas" value="8"><span>8</span></label>
-              <label class="opcion"><input type="radio" name="personas" value="más de 8"><span>+8</span></label>
+              <label class="opcion"><input type="radio" name="personas" value="más de 8"><span>9 o más</span></label>
             </div>
             <p class="campo__ayuda" data-grupo hidden>Para más de 8, contanos en las aclaraciones y armamos la mesa.</p>
           </div>
@@ -234,6 +235,6 @@
   </div>
 
   <script type="application/json" id="sugerencias">{{SUGERENCIAS}}</script>
-  <script src="js/sitio.js?v=202612032100" defer></script>
+  <script src="js/sitio.js?v=202612032200" defer></script>
 </body>
 </html>
