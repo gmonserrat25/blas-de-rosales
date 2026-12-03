@@ -195,6 +195,34 @@ function mostrarDesde(el) {
   charla.scrollTop = Math.max(0, el.offsetTop - charla.offsetTop - 12);
 }
 
+// Los renglones "Principal: …" se muestran con el rótulo chico arriba y el plato abajo;
+// el resto del texto queda como párrafo. Todo con textContent: nada de HTML desde la respuesta.
+function escribirRespuesta(el, texto) {
+  const renglones = texto.split('\n').map((r) => r.trim()).filter(Boolean);
+  const conRotulo = renglones.map((r) => r.match(/^([^:]{2,28}):\s+(.+)$/));
+  if (!conRotulo.some(Boolean)) { el.textContent = texto; return; }
+  el.classList.add('is-lista');
+  el.replaceChildren(...renglones.map((r, i) => {
+    const m = conRotulo[i];
+    if (!m) {
+      const suelto = document.createElement('span');
+      suelto.className = 'mozo__suelto';
+      suelto.textContent = r;
+      return suelto;
+    }
+    const item = document.createElement('span');
+    item.className = 'mozo__item';
+    const rotulo = document.createElement('span');
+    rotulo.className = 'mozo__rotulo';
+    rotulo.textContent = m[1];
+    const plato = document.createElement('span');
+    plato.className = 'mozo__plato';
+    plato.textContent = m[2];
+    item.append(rotulo, plato);
+    return item;
+  }));
+}
+
 async function consultar(desdeAtajo) {
   const texto = (desdeAtajo ?? pregunta.value).trim();
   if (!texto || pensando) return;
@@ -216,7 +244,7 @@ async function consultar(desdeAtajo) {
     if (!r.ok || !datos.respuesta) throw new Error(datos.error || 'sin respuesta');
     historial.push({ role: 'assistant', content: datos.respuesta });
     espera.classList.remove('mozo__msg--espera');
-    espera.textContent = datos.respuesta;
+    escribirRespuesta(espera, datos.respuesta);
   } catch (err) {
     historial.pop();
     espera.classList.remove('mozo__msg--espera');
