@@ -237,16 +237,21 @@ function mostrarDesde(el) {
 // el resto del texto queda como párrafo. Todo con textContent: nada de HTML desde la respuesta.
 function escribirRespuesta(el, texto) {
   const renglones = texto.split('\n').map((r) => r.trim()).filter(Boolean);
-  const conRotulo = renglones.map((r) => r.match(/^([^:]{2,28}):\s+(.+)$/));
-  // Los avisos (celiaquía, alergias, "confirmalo con el salón") van en tono menor
-  const esAviso = (r) => /celiac|cel[ií]ac|alerg|TACC|confirm/i.test(r);
   el.classList.add('is-lista');
-  el.replaceChildren(...renglones.map((r, i) => {
-    const m = conRotulo[i];
+  el.replaceChildren(...renglones.map((r) => {
+    // El renglón "Aviso: …" (celiaquía, alergias) va al pie, en tono menor y separado
+    const aviso = r.match(/^aviso:\s*(.+)$/i);
+    if (aviso) {
+      const nota = document.createElement('span');
+      nota.className = 'mozo__aviso';
+      nota.textContent = aviso[1].charAt(0).toUpperCase() + aviso[1].slice(1);
+      return nota;
+    }
+    const m = r.match(/^([^:«»]{2,28}):\s+(.+)$/);
     if (!m) {
       const suelto = document.createElement('span');
-      suelto.className = esAviso(r) ? 'mozo__aviso' : 'mozo__suelto';
-      suelto.textContent = r;
+      suelto.className = 'mozo__suelto';
+      suelto.append(...conPlatos(r));
       return suelto;
     }
     const item = document.createElement('span');
@@ -255,11 +260,24 @@ function escribirRespuesta(el, texto) {
     rotulo.className = 'mozo__rotulo';
     rotulo.textContent = m[1];
     const plato = document.createElement('span');
-    plato.className = 'mozo__plato';
-    plato.textContent = m[2];
+    plato.className = 'mozo__linea';
+    plato.append(...conPlatos(m[2]));
     item.append(rotulo, plato);
     return item;
   }));
+  // El aviso siempre al final, aunque la IA lo haya puesto antes
+  el.querySelectorAll('.mozo__aviso').forEach((a) => el.append(a));
+}
+
+// Los nombres entre «» son platos o vinos de la carta: se muestran sin las comillas y marcados
+function conPlatos(texto) {
+  return texto.split(/(«[^»]+»)/).filter(Boolean).map((parte) => {
+    if (!parte.startsWith('«')) return document.createTextNode(parte);
+    const plato = document.createElement('span');
+    plato.className = 'mozo__plato';
+    plato.textContent = parte.slice(1, -1);
+    return plato;
+  });
 }
 
 async function consultar(desdeAtajo) {
