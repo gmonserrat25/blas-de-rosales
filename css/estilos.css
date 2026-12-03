@@ -300,7 +300,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .campo .opcion--texto, .campo .tilde { font-family: var(--f-texto); letter-spacing: normal; text-transform: none; }
 .opcion--texto span { padding-inline: 1rem; font-size: .92rem; }
 .sugeridor .opciones { display: flex; flex-wrap: wrap; }
-.opcion--alterna { align-self: start; margin-top: .2rem; }
+.opcion--alterna { display: block; width: fit-content; margin-top: .45rem; }
+.opcion--alterna span { display: inline-flex; align-items: center; gap: .35rem; }
+.opcion--alterna span::before { content: "+"; color: var(--rojo-claro); }
+.opcion--alterna input:checked + span::before { content: "✓"; }
 
 /* sugeridor: vive adentro del formulario, con las mismas piezas */
 .sugeridor { border: 0; margin: 0; padding: 0; gap: .6rem; }
